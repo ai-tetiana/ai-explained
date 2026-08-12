@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is LLM and What Does It Know?</title>
+  <style>
+:root {
+  --page: #fbfaf8;
+  --paper: #ffffff;
+  --ink: #1f2328;
+  --muted: #667085;
+  --line: #d9dee7;
+  --accent: #2f6f73;
+  --accent-soft: #edf6f5;
+  --question: #eef5ff;
+  --question-line: #aac8ee;
+  --warm: #fbf3ea;
+  --warm-line: #e5cdb5;
+  --code-ink: #26323d;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(47, 111, 115, 0.045), transparent 30%, transparent 72%, rgba(126, 95, 63, 0.035)),
+    var(--page);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.68;
+}
+
+main {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 56px 28px 76px;
+}
+
+.article-header {
+  padding: 48px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1, h2, h3 {
+  color: #171a1f;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 840px;
+  margin: 0;
+  font-size: clamp(2.35rem, 6vw, 4.7rem);
+  font-weight: 760;
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+  font-weight: 740;
+}
+
+h3 {
+  margin: 38px 0 14px;
+  font-size: 1.32rem;
+  font-weight: 720;
+}
+
+.contents {
+  max-width: 760px;
+  margin: 28px 0 10px;
+  padding: 20px 0 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contents h2 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.contents ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 22px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents a {
+  display: block;
+  padding: 8px 0;
+  color: var(--ink);
+  font-weight: 560;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.contents a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.chapter {
+  position: relative;
+  padding: 58px 0 44px;
+}
+
+.chapter + .chapter { border-top: 1px solid var(--line); }
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 96px;
+  height: 3px;
+  background: var(--accent);
+}
+
+
+p, ul, ol, blockquote { max-width: 760px; }
+p { margin: 16px 0; }
+
+a {
+  color: #1e6675;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { color: #164c58; }
+strong { font-weight: 730; }
+
+code {
+  padding: 0.08rem 0.26rem;
+  border-radius: 4px;
+  background: #eef1f4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+ul, ol {
+  margin: 16px 0 22px;
+  padding-left: 1.35rem;
+}
+
+li + li { margin-top: 8px; }
+
+.reference {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.small-note {
+  max-width: 720px;
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+blockquote {
+  margin: 24px 0;
+  padding: 17px 22px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+blockquote p:first-child { margin-top: 0; }
+blockquote p:last-child { margin-bottom: 0; }
+
+blockquote.experiment-question {
+  border-left-color: #5488c7;
+  background: var(--question);
+}
+
+blockquote.quote-note {
+  border-left-color: #8b735d;
+  background: var(--warm);
+}
+
+blockquote.key-idea {
+  border-left-color: var(--accent);
+  background: transparent;
+  padding: 10px 20px;
+  margin: 28px 0;
+  font-size: 1.05rem;
+}
+
+.diagram-block,
+.example-block,
+.response-block,
+.experiment-question:not(blockquote) {
+  max-width: 900px;
+  margin: 28px 0;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 16px 38px rgba(31, 35, 40, 0.07);
+}
+
+.diagram-block {
+  border: 1px solid #bed4d5;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbfb 100%);
+}
+
+.example-block {
+  border: 1px solid var(--line);
+}
+
+.experiment-question:not(blockquote) {
+  border-color: var(--question-line);
+  background: linear-gradient(180deg, #ffffff 0%, var(--question) 100%);
+}
+
+.response-block {
+  max-width: 980px;
+  border-color: var(--warm-line);
+  background: linear-gradient(180deg, #ffffff 0%, var(--warm) 100%);
+  font-size: 0.9rem;
+}
+
+.response-label {
+  padding: 22px 22px 0;
+  color: var(--code-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nested {
+  margin: 18px 0;
+  box-shadow: none;
+}
+
+pre {
+  margin: 0;
+  padding: 22px;
+  color: var(--code-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+}
+
+.response-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  max-width: 980px;
+  margin: 28px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgba(31, 35, 40, 0.05);
+}
+
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: #25313a;
+  background: #f3f6f7;
+  font-size: 0.9rem;
+}
+
+tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 720px) {
+  main { padding: 34px 18px 56px; }
+  .article-header { padding: 32px 0 30px; }
+  .chapter { padding: 44px 0 36px; }
+  pre { padding: 17px; font-size: 0.82rem; }
+  blockquote { padding: 15px 17px; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="article-header"><h1>What is LLM and What Does It Know?</h1></header>
+    <nav class="contents" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol><li><a href="#about-this-series">About this series</a></li><li><a href="#meet-larry-the-cat">Meet Larry the Cat</a></li><li><a href="#what-is-an-llm">What is an LLM?</a></li><li><a href="#answering-questions-using-training-data">Answering questions using training data</a></li><li><a href="#what-if-training-data-is-not-enough">What if training data is not enough?</a></li><li><a href="#what-is-a-prompt">What is a prompt?</a></li><li><a href="#one-cat-several-lessons">One cat, several lessons</a></li><li><a href="#a-note-on-the-experiments">A note on the experiments</a></li></ol>
+    </nav>
+    <section class="chapter" id="about-this-series"><h2>About this series</h2><p>This article opens a practical series about Large Language Models (LLMs). It starts with some basic questions: <strong>what are LLMs in simple terms, what do they know, and how is that knowledge represented?</strong></p><p>This series is written for a broad audience. It is deliberately practical rather than scientific. It does not pretend to provide a complete or academic treatment of the subject. Instead, it is based on my own observations, product experience, experiments and the questions that arise when AI meets everyday problems.</p><blockquote class="quote-note"><p><strong>Disclosure:</strong> This is a personal project based on my own learning, experiments and experience. It is not affiliated with, sponsored by, or representative of Oracle, and the views expressed here are my own.</p></blockquote><p>The examples here and throughout the series are intentionally concrete and sometimes playful. The aim is not to make AI look mysterious or magical, but to make the underlying ideas easier to see — and to make AI usable and useful for everyone. And I mean everyone.</p></section><section class="chapter" id="meet-larry-the-cat"><h2>Meet Larry the Cat</h2><p>Let&#x27;s start with one of Britain&#x27;s most recognisable cats: <strong>Larry</strong>, the Chief Mouser to the Cabinet Office who has lived at 10 Downing Street since 15 February 2011.</p><p>A few facts about Larry</p><ul><li>Role: Chief Mouser to the Cabinet Office — the official title given to Larry.</li><li>Home: 10 Downing Street, London.</li><li>Background: Larry was recruited from Battersea Dogs &amp; Cats Home because of his mousing skills.</li></ul><p class="reference"><a href="https://www.gov.uk/government/history/10-downing-street#larry-chief-mouser">UK Government — Larry, Chief Mouser to the Cabinet Office</a></p><p class="reference">For a convenient public overview, see <a href="https://en.wikipedia.org/wiki/Larry_%28cat%29">Larry&#x27;s Wikipedia article</a>.</p><h3>Why Larry is a useful LLM example</h3><p>Larry gives us several very different questions.</p><p>We can ask LLM about relatively stable facts:</p><blockquote class="experiment-question"><p>Who is Larry the Cat?</p></blockquote><p>We can ask about facts that may depend on time:</p><blockquote class="experiment-question"><p>What did Larry the Cat do yesterday?</p></blockquote><p>And we can ask about something completely personal:</p><blockquote class="experiment-question"><p>How is my cat Fisher similar to Larry the Cat?</p></blockquote><p>That difference is the thread running through this article:</p><blockquote class="key-idea"><p><strong>What does an LLM know, where did that knowledge come from, and when does it need information from somewhere else?</strong></p></blockquote><p>But let&#x27;s start with something more generic to make sure we are on the same page with our understanding of LLM.</p></section><section class="chapter" id="what-is-an-llm"><h2>What is an LLM?</h2><p>A <strong>Large Language Model (LLM)</strong> is an AI model, typically based on a neural network, that is trained on a very large amount of text to learn patterns in language. LLMs can be used for tasks such as generating, summarising, translating and analysing text. For a general definition, see <a href="https://en.wikipedia.org/wiki/Large_language_model">Large language model — Wikipedia</a>.</p><p>In simple terms, an LLM learns patterns and relationships from the data it is trained on and uses those learned patterns to generate responses.</p><p>When you give it text, the model represents that text as a sequence of tokens and uses the tokens and their context to estimate probabilities for what token is likely to come next. It then generates the response one token at a time, adding each new token to the context and using the updated context to predict the next one.</p><p>A <strong>token is a basic unit of text that an AI language model processes.</strong> A token can represent a whole word, part of a word, punctuation, a number, or another piece of text. The exact way text is divided into tokens depends on the model&#x27;s tokenizer. For a more detailed explanation, see <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">OpenAI — What are tokens and how to count them</a>.</p><p>In simple terms, tokens are the pieces of text that the model works with when processing and generating language.</p><p>What is important for our discussion is that, once trained, an LLM can take an input sequence and estimate which token is likely to come next. This basic capability can be used for many different tasks, including question answering, text generation and summarisation.</p><h3>Question answering</h3><p>For example, we can ask:</p><p>&quot;Who is Larry the Cat?&quot;</p><p>The model receives the question as a sequence of tokens:</p><div class="experiment-question"><pre>&quot;Who is Larry the Cat?&quot;
+        ↓
+[Who] [is] [Larry] [the] [Cat] [?]
+        ↓
+       LLM
+        ↓
+ generates an answer
+        ↓
+&quot;Larry is the resident cat of 10 Downing Street...&quot;</pre></div><p>The answer is generated one token at a time. The model estimates probabilities for possible next tokens, selects a token according to the generation process, adds it to the context, and continues generating.</p><p>For example, conceptually:</p><div class="diagram-block"><pre>Question + context
+        ↓
+   next token
+        ↓
+add token to context
+        ↓
+   next token
+        ↓
+add token to context
+        ↓
+      ...
+        ↓
+  complete answer</pre></div><p>The exact tokens generated can vary depending on the model, the context and the generation settings.</p><p>The example above is a simplified illustration of how text generation works. It is not a literal representation of the model&#x27;s internal calculations or the exact sequence of tokens it will generate.</p><h3>Summarisation</h3><p>The same underlying generation mechanism can also be used for summarisation.</p><p>The model receives the content together with an instruction telling it what to do with that content:</p><div class="diagram-block"><pre>Long article about Larry
+        ↓
+Article + &quot;Summarise this&quot;
+        ↓
+       LLM
+        ↓
+Generated summary</pre></div><p>The model generates the summary as a sequence of tokens, using the article and the instruction as context.</p><h3>Generation</h3><p>The same principle can be used to generate new text.</p><p>For example:</p><div class="diagram-block"><pre>Instruction:
+
+&quot;Write a short story about a cat
+living at 10 Downing Street.&quot;
+
+        ↓
+
+       LLM
+        ↓
+Generates text
+one token at a time
+        ↓
+   Generated story</pre></div><p>With the right training, instructions and context, the same underlying ability to predict the next token can support many different language tasks.</p><p>Modern AI systems can go beyond text, too. Depending on the model and its architecture, they can work with multiple modalities — such as text, images, audio and video — and can generate multimedia content. The mechanisms used to represent and generate these different types of content are not necessarily the same as text token prediction, but they follow the same broader idea of learning patterns from data and using those learned representations to generate new content.</p><p>LLMs can also be used as components in more complex applications for tasks such as reasoning, coding, planning and tool use. These capabilities deserve their own treatment, and I will explore them in later articles.</p><h3>How is information represented inside the model?</h3><p>We have seen that an LLM works with text as tokens. But what happens to those tokens inside the model?</p><p>Take a simple sentence:</p><p>&quot;Larry is a cat who lives at 10 Downing Street.&quot;</p><p>A tokenizer converts the sentence into a sequence of tokens. For illustration, we might represent it like this:</p><p>[Larry] [is] [a] [cat] [who] [lives] [at] [10] [Downing] [Street]</p><p>The tokens are then represented numerically so that the neural network can process them:</p><div class="diagram-block"><pre>Text
+  ↓
+Tokens
+  ↓
+Numerical representations
+  ↓
+Model processes the context</pre></div><p>You can think of this as the model converting language into numerical representations that can be processed mathematically. These representations are vectors with many dimensions. Their individual numbers do not have a simple meaning that we can read like words or sentences, and the meaning represented by them is not directly interpretable to us. For more background, see <a href="https://developers.google.com/machine-learning/crash-course/embeddings">Google — Embeddings</a>.</p><p>What matters for our discussion is that the model does not store a sentence as a simple fact such as &quot;Larry → cat → 10 Downing Street.&quot; Instead, patterns and relationships are represented across the model&#x27;s numerical parameters and internal representations.</p><p>When the model processes a sequence of tokens, the Transformer architecture allows their representations to interact through mechanisms such as <strong>self-attention</strong>. This allows the model to use information from the surrounding context when processing each part of the sequence. The original Transformer architecture was introduced in <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</p><p>This is one of the reasons LLMs are so flexible: they can use learned patterns in many different contexts. But it also creates an important limitation: we cannot simply open the model and look up the exact fact or relationship that it used to produce an answer.</p><p>This is also why updating an LLM&#x27;s knowledge is fundamentally different from updating a normal database. In a database, we can change a specific record. In an LLM, changing learned knowledge generally requires additional training or another model-update process.</p></section><section class="chapter" id="answering-questions-using-training-data"><h2>Answering questions using training data</h2><p>If information about Larry the Cat was present in the model&#x27;s training data, the model may have learned strong patterns and associations related to him.</p><p>This helps explain why an LLM can produce surprisingly good answers about well-known people, places, organisations and events.</p><p>Consider these questions:</p><div class="table-wrap"><table><thead><tr><th>Question</th><th>What information are we asking about?</th><th>Likelihood it was in training data</th></tr></thead><tbody><tr><td>What is a cat?</td><td>Very common general knowledge</td><td>Very high</td></tr><tr><td>Where is London?</td><td>Common factual knowledge</td><td>Very high</td></tr><tr><td>Who is Larry the Cat?</td><td>Named-entity knowledge</td><td>High</td></tr><tr><td>What did Larry do yesterday?</td><td>Current information</td><td>Very low / unlikely</td></tr><tr><td>How is my cat Fisher similar to Larry the Cat?</td><td>Personal information about Fisher</td><td>Essentially none</td></tr></tbody></table></div><p>The further down the table we go, the less sensible it becomes to rely on pretrained model knowledge alone.</p><p>This is where an important limitation comes from: the model can only learn from information that is available to it during its training process. If information is not included in the training data, the pretrained model cannot learn that information during training.</p><p>For example, the model may know a great deal about Larry the Cat because information about Larry was available in its training data. It may also know a great deal about cats and their characteristics.</p><p>But it cannot automatically know anything about Fisher the Cat merely because Fisher is my cat sitting next to my laptop. Fisher is part of my life, but information about him is not part of the data the model was trained on.</p><p>If information about Larry was included in the model&#x27;s training data, the model may have learned patterns associated with:</p><div class="diagram-block"><pre>Larry
+    ↓
+cat
+    ↓
+10 Downing Street
+    ↓
+Chief Mouser</pre></div><p>But if something happened after the model&#x27;s training, the pretrained model cannot learn about that event from the future.</p><p>This gives us a useful mental model:</p><p>An LLM&#x27;s pretrained knowledge comes from what it learned during training, encoded in its learned parameters and representations. If information was outside that training data, the pretrained model cannot simply know it.</p><p><strong>Let&#x27;s test this ourselves</strong></p><p>We have now seen the theory. Let&#x27;s make the limitations of the <strong>model knowledge</strong> visible in a simple experiment.</p><p>For the experiment, let&#x27;s use a browser-based playground that does not require us to install anything or create an API key.</p><p>Open the <a href="https://arcrouter.com/#playground">ArcRouter Playground</a>.</p><p>At the time of writing, the free playground is available without signup or an API key. It is useful for experimentation, but treat it as a <strong>public third-party service</strong>, not as a private environment. Do NOT share any personal or sensitive information.</p><p>Start with:</p><div class="experiment-question"><pre>Who is Larry the Cat?</pre></div><p>Here is the response I got from the playground for the question:</p><div class="response-block"><pre>Response
+**Larry the Cat** is the unofficial name given to the resident cat of **10 Downing Street**, the official residence and office of the British Prime Minister. While he is a cat, he has become a minor celebrity in the United Kingdom due to his long tenure and his constant presence in the halls of political power. Here are a few key facts about him: ### 1. His Role and Status Larry is technically a &quot;resident&quot; of Downing Street rather than an employee, but he is treated with great respect by successive Prime Ministers. He is often described as the &quot;Chief Mouser&quot; to the Cabinet Office. His unofficial job is to keep the historic building free of rodents. ### 2. His History Larry arrived at Downing Street in **2001**. He was originally a stray who was taken in by No. 10 staff. Since then, he has lived through the administrations of many Prime Ministers, including Tony Blair, Gordon Brown, David Cameron, Theresa May, Boris Johnson, Liz Truss, Rishi Sunak, and Keir Starmer. ### 3. Personality and &quot;Politics&quot; Larry has developed a reputation for being somewhat &quot;indifferent&quot; or even slightly grumpy toward the politicians living in the house. He is known to be quite territorial and has been photographed looking unimpressed by various political events. Because he has stayed while many Prime Ministers have come and gone, he is often joked about as being one of the most stable figures in British politics. ### 4. Celebrity Status Larry has a massive following on social media and has been featured in news reports worldwide. He has &quot;won&quot; awards, such as being named &quot;Feline of the Year&quot; by some publications, and he is a common subject of political satire in the UK. In short, Larry is a symbol of continuity in British politics—the one constant resident in a house where the leaders change frequently.
+
+Model
+Google: Gemma 4 26B A4B (free)
+</pre></div><p>Our experiment shows that the model can answer a common factual question about a well-known public figure.</p><p>When we asked “Who is Larry the Cat?”, the model was able to identify Larry as the cat associated with 10 Downing Street and generate a detailed response containing several related facts.</p><p>This suggests that the model has learned strong associations between Larry and concepts such as:</p><div class="diagram-block"><pre>Larry the Cat
+      │
+      ├── 10 Downing Street
+      ├── British Prime Minister
+      ├── Chief Mouser
+      ├── resident cat
+      └── UK political life</pre></div><p>For a well-known public figure such as Larry, we can therefore see that the model has enough learned knowledge to answer a general factual question and generate a coherent response.</p><p>By the way, your response may look different. The router can select different models at the time of your request.</p><p>This gives us a good reason to look more closely at which model actually produced the response. We are not simply asking an abstract “LLM” a question — a specific model, developed by a specific organisation, generated this particular answer.</p><p>In our example, the model information was:</p><div class="diagram-block"><pre>Google → model creator
+Gemma → model family
+4 → model version
+26B A4B → model parameter informatio</pre></div><p class="small-note">Note. 26B A4B is the model&#x27;s approximate size included in it&#x27;s name, while its actual documented total and active parameter counts are 25.2B and 3.8B respectively</p><p>This information becomes useful when we start comparing models. You will often see model names containing numbers such as: 8B, 26B, 70B, etc.</p><p>The B means billion parameters.</p><p>Parameters are learned numerical values that are adjusted during training. They are part of the model&#x27;s capacity to represent patterns learned from its training data.</p><h3>What if we ask about Larry the Cat in another language?</h3><p>We have seen that the model can answer a common question about Larry the Cat in English. But what happens if we ask exactly the same question in another language?</p><p>An LLM can be trained on text in many languages. During training, it learns patterns from the examples it sees in those languages rather than using a simple &quot;language switch&quot;.</p><p>This means that a model can potentially:</p><ul><li>understand questions in different languages;</li><li>answer in different languages;</li><li>translate between languages;</li><li>summarise text written in another language.</li></ul><p>Information about multilingual capabilities may not be included in the model name, so we need to look at the model card or official documentation. For example, the <a href="https://huggingface.co/google/gemma-4-26B-A4B">Google Gemma 26B A4B model card</a> states that the model is trained on data covering 140+ languages, while providing out-of-the-box support for 35+ languages. The two numbers describe different things: the training data covers a broader range of languages, while 35+ languages are specifically supported for use without additional adaptation.</p><p>But multilingual support is not necessarily equally strong in every language. Performance depends on factors such as what the question is, how much and what kind of training data the model received in each language, how the tokenizer represents that language, how the model was subsequently trained and evaluated in the target language, etc.</p><p>To explore this, ask the same question (Who is Larry the Cat?) in several languages:</p><div class="example-block"><pre>English:
+Who is Larry the Cat?
+
+French:
+Qui est Larry le chat ?
+
+German:
+Wer ist Larry die Katze?
+
+Spanish:
+¿Quién es Larry el gato?</pre></div><p>Choose a language you know well enough to judge whether the response preserves the meaning and nuance of the original question. This makes it easier to compare the non-English response with the English one and notice differences in accuracy, detail or style.</p><p>Compare the responses:</p><ul><li>Did the model understand the question in each language?</li><li>Did it answer in the same language?</li><li>Is the factual information consistent?</li><li>Is the level of detail similar?</li><li>Does the language feel natural?</li><li>Does the model make different mistakes in different languages?</li></ul><p>This is a useful way to see that <strong>&quot;supports a language&quot; is not the same as &quot;performs equally well in that language.&quot;</strong></p><p>Here is the response I got from the playground when passing the quesiton about Larry in French - Qui est Larry le chat ?:</p><div class="response-block"><pre>Response
+Il n&#x27;existe pas une seule personnalité universelle nommée « Larry le chat », car c&#x27;est un nom assez courant. Cependant, selon le contexte, vous faites probablement référence à l&#x27;un des suivants : **1. Un mème Internet ou un chat célèbre sur les réseaux sociaux** Il arrive souvent que des chats nommés Larry deviennent viraux sur TikTok, Instagram ou Reddit grâce à leur personnalité particulière (souvent un chat qui semble un peu &quot;perdu&quot; ou avec une expression faciale drôle). **2. Une référence culturelle (Fiction)** * Dans certains dessins animés ou livres pour enfants, &quot;Larry&quot; est un nom souvent utilisé pour des personnages de chats un peu maladroits ou comiques. * Il peut s&#x27;agir d&#x27;un personnage secondaire dans une série ou un film spécifique que vous avez en tête. **3. Un chat de célébrité** Certaines célébrités ont des chats nommés Larry qui sont parfois mentionnés dans leurs publications, mais aucun n&#x27;est une icône mondiale de la même manière que *Grumpy Cat*. **Pourriez-vous préciser le contexte ?** * L&#x27;avez-vous vu dans une **vidéo** ? * Est-ce un personnage de **jeu vidéo** ou de **dessin animé** ? * Est-ce lié à une **blague** ou un **mème** spécifique ? Si vous me donnez plus de détails (sa couleur, ce qu&#x27;il fait, où vous l&#x27;avez vu), je pourrai vous répondre avec précision !
+
+Model
+Google: Gemma 4 26B A4B (free)</pre></div><p>The difference is quite striking.</p><p>When asked “Who is Larry the Cat?” in English, the model identified Larry as the famous cat associated with 10 Downing Street. But when asked the equivalent question in French — “Qui est Larry le chat ?” — the model did not make that connection. Instead, it interpreted “Larry le chat” as an ambiguous name and suggested several possible cats, including internet-famous cats, fictional characters and cats belonging to celebrities.</p><p>This does not necessarily mean that the model cannot understand French. The French response is fluent and grammatically coherent. The problem is that the model did not make the same factual association between Larry the Cat and 10 Downing Street that it did when the questio was in English.</p><p>This is one reason multilingual capability is something we should <strong>test</strong>, not simply treat as a checkbox.</p></section><section class="chapter" id="what-if-training-data-is-not-enough"><h2>What if training data is not enough?</h2><p>Coming back to the information we can infer from the model name. A model name usually does <strong>not</strong> tell you exactly:</p><ul><li>what data was included in training;</li><li>whether a particular fact was in the training data;</li><li>the exact knowledge cutoff;</li><li>how well the model performs in every language;</li></ul><p>Those are separate properties that need to be checked.</p><p>For example, the <a href="https://huggingface.co/google/gemma-4-26B-A4B">Google Gemma 26B A4B model card</a> states that its pre-training dataset has a <strong>cutoff date of January 2025</strong>.</p><p>This is more reliable than asking the model itself:</p><blockquote class="experiment-question"><p>&quot;What is your knowledge cutoff?&quot;</p></blockquote><p>The model may not have direct access to its own training metadata.</p><p>But what January 2025 cutoff means when we ask about Larry?</p><p>Let&#x27;s assume we want to know what Larry the Cat was doing yesterday.</p><p>This is a very different question.</p><p>The word <strong>&quot;yesterday&quot;</strong> contains a hidden dependency: the model needs to know what date today is. Otherwise, it may rely on its cutoff date.</p><p>Suppose today is:</p><p><strong>11 August 2026.</strong></p><p>Let&#x27;s provide this information to the model.</p><p>Try this question:</p><div class="experiment-question"><pre>Today is 11 August 2026.
+
+What did Larry the Cat do yesterday?</pre></div><p>The response I got was:</p><div class="response-block"><div class="response-label">Response</div><pre>I do not have access to real-time information or events occurring in the future. My knowledge is limited to information available up to January 2025. Since today's date in your prompt is 11 August 2026, I cannot know what happened yesterday.</pre></div><p>That is a useful outcome. The model is recognising that the information it has available is insufficient for a reliable answer. And we have got confirmation that, for this model, our &quot;today&quot; is actually a date in the future relative to the model&#x27;s cutoff date.</p><p>Now we can make the limitation more explicit.</p><p>If an event happened after the model&#x27;s relevant training data was collected, the pretrained model could not have learned that specific event during that training.</p><p>So, when using an LLM, don&#x27;t only ask yourself</p><blockquote class="quote-note"><p><strong>&quot;How should I phrase my prompt?&quot;</strong></p></blockquote><p>Also ask:</p><blockquote class="quote-note"><p><strong>&quot;What information is required to answer this question?&quot;</strong></p></blockquote><p>For example:</p><div class="table-wrap"><table><thead><tr><th>Question</th><th>Information required</th><th>Is pretrained knowledge likely to be enough?</th></tr></thead><tbody><tr><td>Who is Larry the Cat?</td><td>General/public knowledge</td><td>Probably</td></tr><tr><td>Where does Larry live?</td><td>Stable public information</td><td>Probably</td></tr><tr><td>What date was yesterday?</td><td>Current date + simple calculation</td><td>If the date is supplied</td></tr><tr><td>What did Larry do yesterday?</td><td>Current information about Larry</td><td>No — not reliably</td></tr><tr><td>What did Larry do on 10 August 2026?</td><td>Current information about Larry</td><td>No — not reliably</td></tr></tbody></table></div><p>These are qualitative judgments, not measured probabilities.</p><p>We cannot normally know whether a particular fact appeared in a particular model&#x27;s training data. The likelihood depends on the model, the language, how widely the information was spread, and other factors. However, we can identify some fundamental limitations: the pretrained model cannot have learned information about events that had not happened or were not available in its training data at the time of training, and it does not automatically have access to private information that was never included in its training data.</p><p>And what do we do when information is missing, and we know it?</p><p>We provide it to the LLM by giving the AI system the data directly or access to another source.</p><p>For current public information, that might be:</p><div class="diagram-block"><pre>LLM
+ ↓
+Web search
+ ↓
+Current sources
+ ↓
+LLM
+ ↓
+Answer + citations</pre></div><p>For private information, it might be:</p><div class="diagram-block"><pre>LLM
+ ↓
+RAG
+ ↓
+Your documents
+ ↓
+LLM
+ ↓
+Grounded answer</pre></div><p>And that is where we move from:</p><blockquote class="quote-note"><p><strong>&quot;What does the model know?&quot;</strong></p></blockquote><p>to:</p><blockquote class="quote-note"><p><strong>&quot;What can the AI system access?&quot;</strong></p></blockquote><p>So, what if the information we need is not in the model&#x27;s training data?</p><p>We don&#x27;t need to retrain the LLM. Instead, we can give the AI system around the model access to another source of information.</p><p>For example, if we ask:</p><p><strong>&quot;What is the latest news about Larry?&quot;</strong></p><p>a model working only with its pretrained knowledge may not be able to answer reliably. But if the system has access to web search, it can search for recent information, retrieve relevant sources and provide those results to the model as additional context.</p><p>The model can then use this newly retrieved information to generate the answer.</p><p>The important point is that <strong>the model itself has not been retrained</strong>. The web results are additional information available to the model during this particular interaction. They do not become part of its learned parameters.</p><blockquote class="quote-note"><p>This gives us an important distinction:</p><p><strong>Training changes what the model has learned. Web search changes what information the AI system can access while answering.</strong></p></blockquote><p>We can make this distinction explicit in an API request. For example, Google&#x27;s Gemini API allows us to add <strong>Google Search</strong> as a tool. When appropriate, the system can use search results as additional context when generating the answer.</p><p>Notice how the flow has changed:</p><blockquote class="quote-note"><div class="diagram-block nested"><pre>Same model
+     │
+     ├── without web search
+     │       ↓
+     │   learned knowledge
+     │
+     └── with web search
+             ↓
+       learned knowledge
+             +
+       current web informatio</pre></div></blockquote><p>This is our first example of an LLM becoming part of a larger <strong>AI system</strong>. The model provides the language-generation capability; tools such as web search give the system access to information that the model does not have in its pretrained knowledge.</p><p>We will come back to the LLM capabilities when we compare <strong>model configurations</strong> later in the series. We will then look more closely at models, parameters, inference settings and tools. Soon, when we build our own chatbot, we will use the same principles to add web search and RAG to the AI system we build.</p><p>Speaking of RAG: what if the information the model needs to answer is not on the web, but in our own documents?</p><p>Now let&#x27;s ask:</p><blockquote class="experiment-question"><p><strong>&quot;How is my cat Fisher similar to Larry the Cat?&quot;</strong></p></blockquote><p>The LLM&#x27;s general knowledge about Larry doesn&#x27;t answer this question.</p><p>For example, the response I got was:</p><div class="response-block"><div class="response-label">Response</div><pre>Since I don’t know Fisher personally, I can’t give you a specific comparison based on his unique personality!</pre></div><p>And I am pretty sure that web search doesn&#x27;t answer it either. Why? Because Fisher is a private, personal entity. The web does not contain the information required to compare Fisher with Larry the Cat.</p><blockquote class="key-idea"><p><strong>The information may exist, but it is outside the model&#x27;s pretrained knowledge and outside the public web.</strong></p></blockquote><p>The model needs information about Fisher.</p><p>There are several ways we could provide it. The simplest is when the user supplies the information as part of the question itself.</p><p>For example, if I send the question like this:</p><div class="experiment-question"><pre>How is my cat Fisher similar to Larry the Cat? My cat Fisher is:
+- male
+- black and white
+- very interested in keyboards
+- sleeps on my desk
+- extremely food motivated</pre></div><p>then the model can compare those characteristics with what it knows about Larry.</p><p>The response I got was:</p><div class="response-block"><div class="response-label">Response</div><pre>While Fisher might be a domestic resident and Larry is a high-profile civil servant living at 10 Downing Street, they actually share several &quot;professional&quot; traits. Here is how Fisher compares to the most famous cat in the UK: ### 1. The &quot;Office Environment&quot; Specialist The most striking similarity is their shared workspace. Larry the Cat is famous for patrolling the corridors and offices of Downing Street, often appearing in the background of official government business. * **Fisher’s version:** While Larry patrols halls, Fisher has specialized in **Desk Management**. By sleeping on your desk and showing an interest in your keyboard, Fisher has essentially declared your workspace his official territory. He isn&#x27;t just a pet; he is a &quot;remote worker&quot; who insists on being part of every meeting (or email). ### 2. High-Stakes Motivation Larry is known for his dignified, stoic presence, but even the most serious diplomats have their weaknesses. * **Fisher’s version:** You noted Fisher is **extremely food motivated**. In the world of high-level politics, everything is about &quot;incentives.&quot; While Larry might be motivated by the prestige of his position, Fisher is motivated by the immediate &quot;policy changes&quot; regarding his snack schedule. He understands that the quickest way to influence leadership is through intense, food-based lobbying. ### 3. The &quot;Working Cat&quot; Aesthetic While Larry is a tabby and Fisher is black and white, they both share the &quot;uniform&quot; of a cat who is clearly on the clock. * **Fisher’s version:** A black-and-white cat often looks like they are wearing a little tuxedo (the &quot;tuxedo cat&quot; look). This gives Fisher a level of formal decorum that matches Larry’s status. When Fisher sits on your keyboard, he isn&#x27;t just being a nuisance; he is dressed appropriately for a professional office environment. ### 4. Presence Over Productivity Both cats share the trait of **&quot;Passive Management.&quot;** * **The Similarity:** Neither cat actually *does* much work in the traditional sense. Larry doesn&#x27;t pass legislation, and Fisher doesn&#x27;t type your emails (though he certainly tries to &quot;edit&quot; them). However, both cats provide a sense of &quot;oversight.&quot; Their presence ensures that the human in charge remains supervised, focused, and—in Fisher&#x27;s case—ready to provide treats at a moment&#x27;s notice. </pre></div><p>But what if the information I need about Fisher is contained in emails I exchanged with his vet, and it&#x27;s not in my head?</p><p>That is exactly the kind of problem where RAG becomes useful. Similarly to how we provided web search as a tool in our AI setup, we enable information retrieval from the configured source to supply it to the model.</p><div class="diagram-block"><pre>User question
+      ↓
+Retrieve relevant information from emails
+      ↓
+Relevant data
+      ↓
+Add data to LLM context
+      ↓
+LLM
+      ↓
+Grounded answer</pre></div><p>This is the basic idea behind <strong>RAG — Retrieval-Augmented Generation</strong>.</p><p>RAG retrieves relevant information, adds it to the model&#x27;s context, and then generates a response using that additional information.</p><p>Now let&#x27;s take a step back and think about how we ask the model.</p></section><section class="chapter" id="what-is-a-prompt"><h2>What is a prompt?</h2><p>So far, I have repeatedly used the word <strong>prompt</strong>.</p><p>A <strong>prompt</strong> is the information and instructions we provide to a model as input. A user question can be a prompt, but a prompt can contain much more than a question.</p><p><strong>User question:</strong></p><blockquote class="experiment-question"><p>Who is Larry the Cat?</p></blockquote><blockquote class="experiment-question"><p><strong>Prompt:</strong></p><p>Explain who Larry the Cat is to someone who has never heard of him. Use five bullet points, distinguish established facts from uncertain claims, and keep the answer under 100 words.</p></blockquote><p>The question asks <strong>what</strong> we want to know.</p><p>The prompt can also tell the model <strong>how</strong> we want the answer.</p><p>A useful prompt normally gives the model enough context to understand:</p><ol><li><strong>What you want</strong></li><li><strong>What information it should use</strong></li><li><strong>What the output should look like</strong></li><li><strong>Any important constraints</strong></li></ol><p>For example:</p><blockquote class="experiment-question"><p><strong>Prompt:</strong></p><pre>Context:
+My cat Fisher is a black-and-white male cat
+who sleeps on my keyboard.
+
+Task:
+Compare Fisher with Larry the Cat.
+
+Output:
+Give me three similarities and three differences.
+
+Constraint:
+Do not invent facts about Fisher.</pre></blockquote><p>Notice something important:</p><blockquote class="key-idea"><p><strong>A better prompt cannot create missing facts.</strong></p></blockquote><p>If the model doesn&#x27;t know something, adding more instructions doesn&#x27;t magically give it the information.</p><p>That is why prompting and retrieval are different problems.</p><p>Prompting tells the model how to use the information. RAG, web search or user-provided context can provide the information itself, which is then added to the context sent to the model as part of the constructed prompt.</p></section><section class="chapter" id="one-cat-several-lessons"><h2>One cat, several lessons</h2><p>We started with Larry the Cat.</p><p>But Larry was never really the subject.</p><p>He helped us ask a much bigger question:</p><blockquote class="key-idea"><p><strong>What does an LLM actually know?</strong></p></blockquote><p>We saw that:</p><ul><li>an LLM can reproduce patterns learned during training;</li><li>its pretrained knowledge has a boundary;</li><li>that boundary is not only about time — it also includes information that was never part of the training data, such as current information or private information;</li><li>a better question can remove ambiguity, but it cannot create missing information;</li><li>web search can bring current public information into the system;</li><li>user-provided context can give the model additional information;</li><li>RAG can bring private or specialised information into the model&#x27;s context from a connected source.</li></ul><p>We were talking about providing the model with additional information which can include private information. So, in the next article I&#x27;ll talk about <strong>the data we send to the model: where does it go, who can access it, how long can it be retained, and what controls do we have</strong></p><p>Stay tuned!</p></section><section class="chapter" id="a-note-on-the-experiments"><h2>A note on the experiments</h2><p>The examples in this article are deliberately designed to be reproducible.</p><p>The exact model response may change over time, especially for current events, because model versions, training data, search results and provider policies change.</p></section>
+  </main>
+</body>
+</html>
