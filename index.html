@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Explained — LLMs, AI Automation and Product Architecture</title>
+<meta name="description" content="A practical introduction to Large Language Models, AI automation and AI product architecture.">
+
+<style>
+:root{
+  --bg:#f7f8fa;
+  --text:#202124;
+  --muted:#5f6368;
+  --accent:#3157d5;
+  --soft:#eef2ff;
+  --border:#dfe3e8;
+  --card:#fff;
+  --code:#17191c;
+  --max:920px;
+}
+
+*{
+  box-sizing:border-box
+}
+
+html{
+  scroll-behavior:smooth
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.72 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+main{
+  max-width:var(--max);
+  margin:auto;
+  padding:56px 24px 100px
+}
+
+h1{
+  font-size:clamp(2.8rem,6vw,4.8rem);
+  line-height:1.04;
+  letter-spacing:-.045em;
+  margin:12px 0 22px
+}
+
+h2{
+  font-size:2rem;
+  line-height:1.15;
+  margin:0 0 18px
+}
+
+h3{
+  font-size:1.3rem;
+  margin-top:36px
+}
+
+.eyebrow,
+.label{
+  color:var(--accent);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:.76rem
+}
+
+.lede{
+  font-size:1.28rem;
+  color:#34373b;
+  max-width:780px;
+  margin:0
+}
+
+.intro{
+  padding-bottom:52px;
+  border-bottom:1px solid var(--border)
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:28px;
+  margin:24px 0
+}
+
+.article-number{
+  color:var(--accent);
+  font-weight:800;
+  font-size:.9rem;
+  letter-spacing:.05em
+}
+
+.article-title{
+  margin:8px 0 10px;
+  font-size:1.55rem;
+  line-height:1.25
+}
+
+.article-description{
+  color:var(--muted);
+  margin:0 0 20px;
+  max-width:760px
+}
+
+a{
+  color:#234bb8;
+  text-decoration:none
+}
+
+a:hover{
+  text-decoration:underline
+}
+
+.button{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:9px;
+  font-weight:700
+}
+
+.button:hover{
+  text-decoration:none;
+  opacity:.92
+}
+
+.section{
+  padding-top:58px
+}
+
+.coming-soon{
+  background:transparent;
+  border:1px dashed #cbd1da
+}
+
+footer{
+  border-top:1px solid var(--border);
+  margin-top:65px;
+  padding-top:25px;
+  color:var(--muted);
+  font-size:.9rem
+}
+
+@media(max-width:700px){
+  main{
+    padding:35px 18px 70px
+  }
+
+  h2{
+    font-size:1.7rem
+  }
+
+  .card{
+    padding:22px
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="intro">
+  <div class="eyebrow">A practical AI series</div>
+
+  <h1>AI Explained</h1>
+
+  <p class="lede">
+    A practical introduction to Large Language Models, AI automation and AI product architecture.
+  </p>
+
+  <p class="lede" style="margin-top:18px">
+    This project is a series of articles for a general audience who want to understand
+    how LLM-based systems work and what happens behind the scenes when we use them.
+  </p>
+</header>
+
+
+<section class="section">
+  <div class="label">Articles</div>
+
+  <article class="card">
+    <div class="article-number">PART 1</div>
+
+    <h2 class="article-title">What Does an LLM Know?</h2>
+
+    <p class="article-description">
+      What does an LLM actually know? Where does that knowledge come from?
+      What happens when the information it needs is not in its training data?
+      This article follows the path from training data and model parameters
+      to web search and RAG.
+    </p>
+
+    <a class="button" href="./part-1-what-llm-knows.html">
+      Read Part 1 →
+    </a>
+  </article>
+</section>
+
+
+<section class="section">
+  <div class="label">Coming next</div>
+
+  <article class="card coming-soon">
+    <div class="article-number">PART 2</div>
+
+    <h2 class="article-title">What Happens to Our Data?</h2>
+
+    <p class="article-description">
+      If an LLM does not know something about us, what happens when we give it
+      that information? We will look at how user data can be processed, stored
+      and used by AI services, and explore concepts such as data retention,
+      training on user data and Zero Data Retention (ZDR).
+    </p>
+  </article>
+
+
+  <article class="card coming-soon">
+    <div class="article-number">PART 3</div>
+
+    <h2 class="article-title">Guardrails</h2>
+
+    <p class="article-description">
+      What prevents an AI system from doing something it should not do?
+      We will look at the main safety concepts behind guardrails, including
+      how systems can constrain inputs, outputs, tools and actions.
+    </p>
+  </article>
+
+
+  <article class="card coming-soon">
+    <div class="article-number">PRACTICAL EXERCISE</div>
+
+    <h2 class="article-title">
+      Build a Chatbot with Web Search and RAG
+    </h2>
+
+    <p class="article-description">
+      Put the concepts from the series into practice by building a chatbot
+      that can use web search for current information and RAG to work with
+      your own documents. We will see how external information becomes part
+      of the context available to the model.
+    </p>
+  </article>
+</section>
+
+
+<section class="section">
+  <div class="label">About the series</div>
+
+  <p>
+    The series combines practical explanations with hands-on exercises.
+    The articles explain what happens behind the scenes, while the exercises
+    let you build and experiment with AI systems yourself. The goal is not
+    just to explain how LLMs work, but to understand what AI systems can
+    actually do, where their limitations come from, how our data is handled,
+    and how additional components change their capabilities.
+  </p>
+</section>
+
+
+<footer>
+  <p>
+    This is an independent personal project reflecting my own views,
+    experiments and experience.
+  </p>
+</footer>
+
+
+</main>
+</body>
+</html>
