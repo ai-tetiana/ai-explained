@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Happens to Our Data When We Use AI? | AI Explained</title>
+<meta name="description" content="Follow an AI request from context assembly to model hosting and retained copies. An interactive guide to locations, retention, access and training.">
+<meta name="author" content="Tetiana Ierokhina"><meta name="theme-color" content="#3157d5">
+<meta property="og:type" content="article"><meta property="og:title" content="What Happens to Our Data When We Use AI?">
+<meta property="og:description" content="What gets sent, where inference happens, and which copies can remain. A practical guide for individuals and enterprises.">
+<meta property="og:image" content="https://ai-tetiana.github.io/ai-explained/assets/part-2-data-journey.png">
+<link rel="canonical" href="https://ai-tetiana.github.io/ai-explained/part-2-what-happens-to-our-data.html">
+<style>:root{color-scheme:light;--bg:#f7f8fa;--text:#202124;--muted:#565e6c;--accent:#3157d5;--soft:#eef2ff;--border:#dfe3e8;--card:#fff;--teal:#08695d;--tealsoft:#edf7f4;--code:#18212d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1020px;margin:auto;padding:36px 28px 80px}a{color:#234bb8;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}.topnav{display:flex;justify-content:space-between;gap:18px;font-size:.88rem;margin-bottom:44px}.topnav a{text-decoration:none}.eyebrow,.figure-label{font-size:.74rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}header{border-bottom:1px solid var(--border);padding-bottom:30px;margin-bottom:30px}h1{font-size:clamp(2.8rem,6vw,4.6rem);line-height:1.07;letter-spacing:-.045em;margin:13px 0 18px;max-width:900px}.subtitle{font-size:1.2rem;color:var(--muted);max-width:720px;margin:0}.byline{font-size:.9rem;color:var(--muted);margin:18px 0 0}article>p,article>ol,article>ul,article>blockquote{max-width:760px}article>p{margin:20px 0}h2{font-size:clamp(1.65rem,3.5vw,2.2rem);line-height:1.2;letter-spacing:-.025em;margin:58px 0 20px;max-width:800px}h3{font-size:1.1rem;line-height:1.4;margin:0 0 10px}blockquote{margin:24px 0;padding:15px 22px;background:var(--soft);border-left:4px solid var(--accent)}blockquote p{margin:0}ol,ul{padding-left:25px}li+li{margin-top:14px}strong{font-weight:700}.contents{display:flex;flex-wrap:wrap;gap:6px 24px;margin:24px 0 36px;padding:18px 0;border-bottom:1px solid var(--border);font-size:.87rem}.contents a{color:var(--muted)}.table-wrap{overflow-x:auto;margin:24px 0}table{border-collapse:collapse;text-align:left;width:100%;font-size:inherit;line-height:inherit;background:var(--card)}th,td{padding:15px 17px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:700;background:var(--soft)}table th:first-child{width:25%}figure{margin:30px 0;padding:26px;background:var(--card);border:1px solid var(--border);border-radius:15px}figcaption{margin-bottom:20px}.figure-title{display:block;font-size:1.3rem;font-weight:700;line-height:1.35;margin:5px 0 8px}.caption,.note{font-size:.86rem;color:var(--muted);line-height:1.6}.note{margin:18px 0 0}.caption{display:block;max-width:740px}button,input,summary{font:inherit}button{min-height:44px;padding:10px 16px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;font-size:.88rem;line-height:1.35}button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid #bc5300;outline-offset:4px}.choices{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.context-grid{display:grid;grid-template-columns:.95fr 1.25fr;gap:24px}.visible-input{background:var(--soft);padding:20px;border-radius:10px}.visible-input p{margin:12px 0}.small-label{font-size:.8rem;color:var(--muted);font-weight:650}.attachment{font-size:.82rem;display:inline-block;border:1px solid #c5cff0;border-radius:7px;padding:7px 10px;background:#fff;overflow-wrap:anywhere}.context-controls{border:0;padding:0;margin:20px 0 0}legend{font-size:.86rem;font-weight:700;margin-bottom:7px}.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.88rem;cursor:pointer}.check input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}.count{font-size:.83rem;font-weight:700;color:var(--teal);margin-bottom:12px}.request-layer{border-left:3px solid #bfc9e9;padding:7px 0 7px 13px;margin-top:10px;font-size:.88rem;line-height:1.5}.request-layer.user{border-left-color:var(--teal)}.request-layer strong{display:block;font-size:.8rem;margin-bottom:2px}.request-layer[hidden]{display:none}details{font-size:.87rem;margin-top:20px}summary{cursor:pointer;color:#234bb8;min-height:44px;padding:10px 0}pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);color:#edf2ff;padding:18px;border-radius:9px;font-size:.77rem;line-height:1.65}.flow{display:grid;grid-template-columns:1fr .3fr 1fr .3fr 1fr;align-items:center;gap:8px;margin-top:25px}.node{border:1px solid var(--border);padding:18px 14px;border-radius:9px;min-width:0;min-height:164px;display:flex;flex-direction:column;justify-content:center;font-size:.85rem;line-height:1.55}.node strong{font-size:1rem;line-height:1.35;display:block;margin:5px 0 9px}.node.context{background:var(--soft)}.node.model{background:var(--tealsoft);border-color:#b8d9d0}.node-label{font-size:.71rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.arrow{text-align:center;color:var(--muted);font-size:1.65rem}.arrow span{display:block;font-size:.68rem;line-height:1.4}.tool-route{font-size:.83rem;line-height:1.55;color:var(--muted);margin:15px 0 22px;text-align:center}.host-detail{border-top:1px solid var(--border);padding-top:17px;font-size:.91rem;line-height:1.65}.host-detail p{margin:0}.host-detail p+p{margin-top:8px}.storage-layout{display:grid;grid-template-columns:.8fr 1.5fr;gap:24px}.storage-options{display:flex;flex-direction:column;align-items:stretch;gap:7px}.storage-options button{text-align:left}.storage-detail{background:var(--soft);border-radius:9px;padding:22px}.storage-detail h3{font-size:1.2rem;margin-bottom:16px}.storage-detail dl{margin:0;font-size:.89rem;line-height:1.65}.storage-detail dt{font-weight:700;color:#3e485c;margin-top:13px}.storage-detail dd{margin:3px 0 0}.storage-detail dt:first-child{margin-top:0}.sources{font-size:.86rem;line-height:1.6;max-width:860px}.sources li+li{margin-top:10px}.sources a{font-weight:600}footer{margin-top:60px;padding-top:25px;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted)}footer p{max-width:760px}.noscript-note{padding:15px;background:var(--soft)}.print-only{display:none}
+@media(max-width:700px){body{font-size:16px}main{padding:25px 18px 60px}.topnav{margin-bottom:30px}h1{font-size:clamp(2.4rem,10vw,3.5rem)}h2{margin-top:44px}figure{padding:20px 16px;margin-left:-2px;margin-right:-2px}.context-grid,.storage-layout{grid-template-columns:1fr;gap:20px}.flow{grid-template-columns:1fr;gap:5px}.node{min-height:0;padding:15px}.arrow{font-size:1.4rem}.arrow span{display:inline;font-size:.76rem;margin-left:10px}.storage-options{flex-direction:row;flex-wrap:wrap}.storage-options button{flex:1 1 135px;text-align:center}.choices button{flex:1 1 120px}th,td{padding:12px}table{min-width:520px}.byline{font-size:.85rem}.topnav a{max-width:55%}.storage-detail{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}h1{font-size:32pt}h2{font-size:20pt;break-after:avoid;margin-top:28px}a{color:inherit}figure{break-inside:avoid;border-color:#aaa;padding:15px}.topnav,.contents,.context-controls,.choices,.storage-options,details,.screen-only{display:none}.print-only{display:block}.storage-layout{display:block}.flow{grid-template-columns:1fr .3fr 1fr .3fr 1fr}.sources{font-size:9pt}footer{margin-top:25px}}
+.footnote{font-size:.86rem;line-height:1.6;color:var(--muted)}
+</style></head><body><main>
+<nav class="topnav" aria-label="Series navigation"><a href="https://ai-tetiana.github.io/ai-explained/">← AI Explained</a><a href="https://ai-tetiana.github.io/ai-explained/part-1-what-llm-knows.html">Part 1: What does an LLM know?</a></nav>
+<header><div class="eyebrow">AI Explained · Part 2</div><h1>What Happens to Our Data When We Use AI?</h1></header>
+<nav class="contents" aria-label="In this article"><a href="#intro">Intro</a><a href="#the-data-journey-from-request-to-response">The data journey: from request to response</a><a href="#data-preparation-and-context-assembly">Data preparation and context assembly</a><a href="#building-and-sending-the-model-request">Building and sending the model request</a><a href="#llm-inference-where-the-model-runs">LLM inference: where the model runs</a><a href="#post-processing-and-returning-the-response">Post-processing and returning the response</a><a href="#the-data-journey-how-much-can-we-control">The data journey: how much can we control?</a><a href="#what-remains-and-where">What remains, and where?</a><a href="#how-long-is-the-data-kept-lets-talk-about-retention">How long is the data kept? Let’s talk about retention.</a><a href="#who-can-access-the-data-and-for-what">Who can access the data, and for what?</a><a href="#what-can-you-control">What can you control?</a></nav>
+<noscript><div class="noscript-note"><strong>Static reading mode.</strong> The examples below remain readable. Interactive choices require JavaScript.</div></noscript><article><p><em>This article reflects my personal views, understanding and experience. It does not represent the views of my employer.</em></p>
+<p><em>It was partly inspired by <a href="https://www.panmacmillan.com/authors/sarah-wynn-williams/careless-people/9781035065950">Careless People</a> by Sarah Wynn-Williams and discussions with Nick Martin, Principal of <a href="https://www.linkedin.com/in/samuel-whitbread-academy-7a22663a7/">Samuel Whitbread Academy</a>. For me, the common thread is awareness and understanding of what lies behind the tools we use, so we can retain as much control as possible.</em></p>
+<h2 id="intro">Intro</h2>
+<p>In <a href="https://ai-tetiana.github.io/ai-explained/part-1-what-llm-knows.html">Part 1</a>, we looked at what an LLM knows. Here, let's look at what happens when we give it our own information.</p>
+<p>You might open ChatGPT to find the best recipe for lasagne. Or ask Google Gemini to help you plan a holiday. Perhaps you use Anthropic's Claude to explain a mortgage offer.</p>
+<p>Or you might work for a company that uses an AI assistant to assess suppliers, analyse customer feedback, process invoices or identify potential risks in financial documents.</p>
+<p>Maybe you use a more complex AI solution involving several LLM calls, AI agents, database queries and external services working towards a business outcome.</p>
+<p>These scenarios vary in scale and sensitivity. But they all have something in common: a data journey to follow, from the original request, through the systems that process it, to the response.</p>
+<h2 id="the-data-journey-from-request-to-response">The data journey: from request to response</h2>
+<p>The easiest way to understand what happens to your data is to follow the journey step by step.</p>
+<figure id="data-journey-schema" aria-labelledby="journey-diagram-title">
+<style>
+#ai-data-journey-live{--font-size-base:14px;--foreground:var(--text);--background:var(--card);--muted:var(--soft);--muted-foreground:#565e6c;--viz-series-1:var(--accent);--viz-series-2:var(--teal);font-size:14px;line-height:1.5}
+#ai-data-journey-live .text-small{font-size:12px}
+#ai-data-journey-live .text-muted{color:var(--muted-foreground)}
+#ai-data-journey-live .viz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#ai-data-journey-live .journey-heading{padding-inline-end:0}
+#ai-data-journey-live .node{display:inline;min-height:0;padding:0}
+#ai-data-journey-live .node-label{font-size:14px;letter-spacing:normal;text-transform:none}
+#ai-data-journey-live .journey-heading h3{margin:0}
+</style>
+<div id="ai-data-journey-live">
+  <div class="journey-heading">
+    <h3>From request to response</h3>
+  </div>
+  <div class="viz-controls">
+    <button type="button" class="btn btn-primary" id="journey-play">Play journey</button>
+    <span class="text-small" id="journey-status" role="status" aria-live="polite" aria-atomic="true"></span>
+  </div>
+  <svg class="journey-diagram" role="img" aria-labelledby="journey-diagram-title journey-diagram-description">
+    <title id="journey-diagram-title">The visible exchange starts with a request and ends with a returned response</title>
+    <desc id="journey-diagram-description">An existing-context box sits before the START point. The request-to-response flow runs left to right: request sent, input prepared with selected stored or live context, model inference using working memory, then response returned at END. A separate storage row below shows information that may exist before the conversation, data held or saved during preparation and inference, and records that may remain after the response. START and END stay coloured throughout. The arrows illustrate one possible sequence, not measured time or a provider's exact infrastructure.</desc>
+  </svg>
+  <div class="journey-legend text-small text-muted">
+    <span><span class="journey-key request-key" aria-hidden="true"></span>Request and response</span>
+    <span><span class="journey-key storage-key" aria-hidden="true"></span>Possible storage or retention</span>
+  </div>
+</div>
+<style>
+#ai-data-journey-live{display:grid;gap:calc(var(--font-size-base)*.75);color:var(--foreground)}
+#ai-data-journey-live .journey-heading{display:grid;gap:calc(var(--font-size-base)*.25);padding-inline-end:90px;min-height:50px}
+#ai-data-journey-live .journey-heading h3{font-weight:500}
+#ai-data-journey-live .journey-diagram{display:block;width:100%;overflow:visible;font:inherit}
+#ai-data-journey-live .journey-legend{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.5) calc(var(--font-size-base)*1.25);align-items:center}
+#ai-data-journey-live .journey-legend>span{display:inline-flex;gap:calc(var(--font-size-base)*.5);align-items:center}
+#ai-data-journey-live .journey-key{display:inline-block;width:22px;height:0;flex-shrink:0}
+#ai-data-journey-live .request-key{border-top:2px solid var(--viz-series-1)}
+#ai-data-journey-live .storage-key{border-top:2px dashed var(--viz-series-2)}
+#ai-data-journey-live .node-surface{fill:color-mix(in srgb,var(--muted) 45%,transparent);stroke:var(--border);stroke-width:1}
+#ai-data-journey-live .node-label{fill:var(--foreground);font-weight:500}
+#ai-data-journey-live .node-support{fill:var(--foreground);font-weight:400;opacity:.8}
+#ai-data-journey-live .node-tag{fill:var(--foreground);font-weight:500;opacity:.8}
+#ai-data-journey-live .main-edge{fill:none;stroke:var(--foreground);stroke-width:1.5;opacity:.55}
+#ai-data-journey-live .read-edge{stroke-dasharray:4 5}
+#ai-data-journey-live .store-edge{fill:none;stroke:var(--muted-foreground);stroke-width:1.5;stroke-dasharray:4 5;opacity:.75}
+#ai-data-journey-live .main-edge.is-active{stroke:var(--viz-series-1);opacity:1;stroke-width:2}
+#ai-data-journey-live .store-edge.is-active{stroke:var(--viz-series-2);opacity:1;stroke-width:2}
+#ai-data-journey-live .node.endpoint .node-surface{fill:color-mix(in srgb,var(--viz-series-1) 12%,var(--background));stroke:var(--viz-series-1)}
+#ai-data-journey-live .node.is-current .node-surface{fill:color-mix(in srgb,var(--viz-series-1) 17%,var(--background));stroke:var(--viz-series-1)}
+#ai-data-journey-live .storage-node.is-current .node-surface{fill:color-mix(in srgb,var(--viz-series-2) 10%,var(--background));stroke:var(--border)}
+#ai-data-journey-live .node.has-arrived .node-surface{fill:color-mix(in srgb,var(--viz-series-1) 9%,var(--background))}
+#ai-data-journey-live .flow-packet{fill:var(--viz-series-1)}
+#ai-data-journey-live .storage-packet{fill:var(--viz-series-2)}
+#ai-data-journey-live .storage-caption{fill:var(--foreground);font-weight:400;opacity:.8}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ai-data-journey-live');
+  const svg = root.querySelector('.journey-diagram');
+  const playButton = root.querySelector('#journey-play');
+  const status = root.querySelector('#journey-status');
+  const ns = 'http://www.w3.org/2000/svg';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  const measure = canvas.getContext('2d');
+  const duration = 16000;
+  let progress = 0;
+  let running = false;
+  let raf = 0;
+  let startedAt = 0;
+  let lastWidth = -1;
+  let scene = null;
+  let lastPhase = '';
+
+  function el(name, attrs = {}, parent = svg) {
+    const element = document.createElementNS(ns, name);
+    Object.entries(attrs).forEach(([key,value]) => element.setAttribute(key,String(value)));
+    parent.appendChild(element);
+    return element;
+  }
+  function wrap(text, width, font) {
+    measure.font = font;
+    const lines = [];
+    let line = '';
+    String(text).split(/\s+/).forEach(word => {
+      const next = line ? line + ' ' + word : word;
+      if (line && measure.measureText(next).width > width) { lines.push(line); line = word; }
+      else line = next;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function node(parent, id, box, content, fonts, kind = 'main') {
+    const group = el('g',{class:'node '+(kind==='storage'?'storage-node':'')+(['request','response'].includes(id)?' endpoint':''),'data-node':id},parent);
+    el('rect',{class:'node-surface',x:box.x,y:box.y,width:box.w,height:box.h,rx:kind==='main'?12:6},group);
+    const pieces = [
+      {text:content.tag,cls:'node-tag text-small',size:fonts.small,weight:500},
+      {text:content.title,cls:'node-label',size:fonts.base,weight:500},
+      ...content.detail.map(text=>({text,cls:'node-support text-small',size:fonts.small,weight:400}))
+    ];
+    const blocks = pieces.map(piece => {
+      const font = piece.weight+' '+piece.size+'px '+fonts.family;
+      return {...piece,lines:wrap(piece.text,box.w-18,font)};
+    });
+    const total = blocks.reduce((sum,piece)=>sum+piece.lines.length*piece.size*1.35,0) + 6*(blocks.length-1);
+    let y = box.y+(box.h-total)/2;
+    blocks.forEach(piece => {
+      piece.lines.forEach(line => {
+        y += piece.size*1.15;
+        const text = el('text',{x:box.x+box.w/2,y,'text-anchor':'middle',class:piece.cls},group);
+        text.textContent = line;
+        y += piece.size*.20;
+      });
+      y += 6;
+    });
+    return {group,...box,cx:box.x+box.w/2,cy:box.y+box.h/2};
+  }
+  function edge(parent, id, points, kind='main') {
+    const attrs = {class:kind==='storage'?'store-edge':kind==='read'?'main-edge read-edge':'main-edge','data-edge':id,'marker-end':'url(#journey-arrow-neutral)'};
+    let line;
+    if (points.length===2) line=el('line',{...attrs,x1:points[0][0],y1:points[0][1],x2:points[1][0],y2:points[1][1]},parent);
+    else line=el('polyline',{...attrs,points:points.map(point=>point.join(',')).join(' '),fill:'none'},parent);
+    return {line,kind};
+  }
+  function packet(parent, kind) {
+    return el('circle',{r:kind==='storage'?4:5,class:kind==='storage'?'storage-packet':'flow-packet',visibility:'hidden'},parent);
+  }
+  function phase(p) {
+    if (p<=0) return '';
+    if (p<.20) return 'Request sent · the visible exchange starts';
+    if (p<.35) return 'During request · selected context is added';
+    if (p<.50) return 'During request · the model request is sent';
+    if (p<.72) return 'During inference · the model uses working memory';
+    if (p<.90) return 'Response returning · the exchange is finishing';
+    return 'After response · saved copies may remain';
+  }
+  function pointOn(edgeObject, fraction) {
+    const length=edgeObject.line.getTotalLength();
+    return edgeObject.line.getPointAtLength(length*Math.max(0,Math.min(1,fraction)));
+  }
+  function setPacket(dot, edgeObject, from, to) {
+    if (progress>from && progress<to) {
+      const point=pointOn(edgeObject,(progress-from)/(to-from));
+      dot.setAttribute('cx',point.x);dot.setAttribute('cy',point.y);dot.setAttribute('visibility','visible');
+    } else dot.setAttribute('visibility','hidden');
+  }
+  function updateScene() {
+    if (!scene) return;
+    const {nodes,edges,dots}=scene;
+    Object.entries(nodes).forEach(([key,value]) => {
+      let active=false;
+      if(key==='request') active=progress<.20;
+      if(key==='context') active=progress>=.20 && progress<.50;
+      if(key==='prepare') active=progress>=.20 && progress<.50;
+      if(key==='model') active=progress>=.50 && progress<.72;
+      if(key==='response') active=progress>=.90;
+      if(key==='before') active=progress<.35;
+      if(key==='during') active=progress>=.28 && progress<.90;
+      if(key==='after') active=progress>=.90;
+      value.group.classList.toggle('is-current',active);
+      value.group.classList.toggle('has-arrived',key==='response' && progress>=.90);
+    });
+    const thresholds={request:0,context:.20,model:.35,response:.72,before:.10,prepareStore:.28,during:.54,after:.92};
+    Object.entries(edges).forEach(([key,value]) => {
+      const active=progress>thresholds[key];
+      value.line.classList.toggle('is-active',active);
+      const marker=active?(value.kind==='storage'?'storage':'flow'):'neutral';
+      value.line.setAttribute('marker-end','url(#journey-arrow-'+marker+')');
+    });
+    setPacket(dots.request,edges.request,0,.20);
+    setPacket(dots.context,edges.context,.20,.35);
+    setPacket(dots.model,edges.model,.35,.50);
+    setPacket(dots.response,edges.response,.72,.90);
+    setPacket(dots.before,edges.before,.10,.20);
+    setPacket(dots.prepareStore,edges.prepareStore,.28,.45);
+    setPacket(dots.during,edges.during,.54,.68);
+    setPacket(dots.after,edges.after,.92,.99);
+    const current=phase(progress);
+    if(current!==lastPhase){status.textContent=current;lastPhase=current;}
+    root.dataset.progress=String(progress);
+    root.dataset.responseReturned=String(progress>=.90);
+    playButton.textContent=running?'Pause journey':progress>=1?'Replay journey':progress>0?'Resume journey':reducedMotion.matches?'Show journey':'Play journey';
+  }
+  function draw() {
+    const width=root.getBoundingClientRect().width;
+    if(width<1) return;
+    lastWidth=width;
+    const styles=getComputedStyle(root);
+    const base=parseFloat(styles.fontSize)||14;
+    const u=base/14;
+    const small=parseFloat(getComputedStyle(root.querySelector('.text-small')).fontSize)||base*12/14;
+    const fonts={base,small,family:styles.fontFamily};
+    const wide=width>=640*u;
+    const keep=[...svg.children].filter(child=>child.tagName==='title'||child.tagName==='desc');
+    svg.replaceChildren(...keep);
+    const defs=el('defs');
+    for(const [name,color] of [['neutral','var(--muted-foreground)'],['flow','var(--viz-series-1)'],['storage','var(--viz-series-2)']]){
+      const marker=el('marker',{id:'journey-arrow-'+name,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:8,markerHeight:8,markerUnits:'userSpaceOnUse',orient:'auto'},defs);
+      el('path',{d:'M0 0 L8 4 L0 8 Z',fill:color},marker);
+    }
+    const edgeLayer=el('g',{'aria-hidden':'true'});
+    const nodeLayer=el('g');
+    const dotLayer=el('g',{'aria-hidden':'true'});
+    let boxes,height;
+    if(wide){
+      const margin=8*u,gap=30*u,nw=(width-margin*2-gap*4)/5;
+      const mainY=150*u,nh=136*u,storeY=346*u,sg=22*u,sw=(width-margin*2-sg*2)/3;
+      const main=i=>({x:margin+(i+1)*(nw+gap),y:mainY,w:nw,h:nh});
+      const store=i=>({x:margin+i*(sw+sg),y:storeY,w:sw,h:144*u});
+      boxes={request:main(0),prepare:main(1),model:main(2),response:main(3),context:{x:margin,y:6*u,w:Math.min(280*u,width*.36),h:100*u},before:store(0),during:store(1),after:store(2)};
+      height=502*u;
+      const label=el('text',{x:margin,y:storeY-18*u,class:'storage-caption'},nodeLayer);label.textContent='Storage';
+    } else {
+      const margin=12*u,gap=34*u,mw=(width-margin*2-gap)/2;
+      const top=154*u,second=328*u,nh=128*u,storeY=526*u,sg=10*u,sw=(width-margin*2-sg*2)/3;
+      const store=i=>({x:margin+i*(sw+sg),y:storeY,w:sw,h:156*u});
+      boxes={request:{x:margin,y:top,w:mw,h:nh},prepare:{x:margin+mw+gap,y:top,w:mw,h:nh},model:{x:margin,y:second,w:mw,h:nh},response:{x:margin+mw+gap,y:second,w:mw,h:nh},context:{x:margin,y:6*u,w:Math.min(280*u,width*.80),h:108*u},before:store(0),during:store(1),after:store(2)};
+      height=698*u;
+      const label=el('text',{x:margin,y:storeY-20*u,class:'storage-caption'},nodeLayer);label.textContent='Storage';
+    }
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    svg.setAttribute('height',height);
+    const contents={
+      request:{tag:'START',title:'Request sent',detail:['Message + data']},
+      prepare:{tag:'APPLICATION',title:'Prepare input',detail:['Stored + live context']},
+      model:{tag:wide?'MODEL HOST':'HOST',title:'LLM inference',detail:['RAM / accelerator memory']},
+      response:{tag:'END',title:'Response returned',detail:['User / calling system']},
+      context:{tag:'BEFORE START',title:'Already available',detail:['Instructions, preferences,','stored records']},
+      before:wide?{tag:'BEFORE CONVERSATION',title:'Existing context',detail:['Stored instructions / settings,','preferences and records']}:{tag:'BEFORE START',title:'Existing context',detail:['Rules / memory']},
+      during:wide?{tag:'DURING REQUEST',title:'Preparation + inference',detail:['Working memory; possible saved','uploads, context, caches or logs']}:{tag:'DURING',title:'Working data',detail:['RAM / cache / logs']},
+      after:wide?{tag:'AFTER RESPONSE',title:'Retained records',detail:['Chats, files, outputs or logs','may remain under policy']}:{tag:'AFTER END',title:'Saved records',detail:['Chats / files / logs']}
+    };
+    const nodes={};
+    Object.entries(boxes).forEach(([key,box])=>{nodes[key]=node(nodeLayer,key,box,contents[key],fonts,['before','during','after'].includes(key)?'storage':'main');});
+    const edges={};
+    for(const [id,from,to] of [['request','request','prepare'],['model','prepare','model'],['response','model','response']]){
+      const a=nodes[from],b=nodes[to];
+      let points;
+      if(wide||id!=='model')points=[[a.x+a.w+2,a.cy],[b.x-3,b.cy]];
+      else{const midway=(a.y+a.h+b.y)/2;points=[[a.cx,a.y+a.h+2],[a.cx,midway],[b.cx,midway],[b.cx,b.y-3]];}
+      edges[id]=edge(edgeLayer,id,points);
+    }
+    const c=nodes.context,p=nodes.prepare;
+    edges.context=edge(edgeLayer,'context',wide?[[c.x+c.w+2,c.cy],[p.cx,c.cy],[p.cx,p.y-3]]:[[c.x+c.w*.80,c.y+c.h+2],[p.cx,p.y-3]]);
+    const before=nodes.before,during=nodes.during,after=nodes.after,model=nodes.model,response=nodes.response;
+    if(wide)edges.before=edge(edgeLayer,'before',[[before.cx,before.y-3],[before.cx,p.y+p.h+22*u],[c.cx,p.y+p.h+22*u],[c.cx,c.y+c.h+3]],'read');
+    else edges.before=edge(edgeLayer,'before',[[before.x-3,before.cy],[4*u,before.cy],[4*u,c.cy],[c.x-3,c.cy]],'read');
+    edges.prepareStore=edge(edgeLayer,'prepareStore',wide?[[p.cx,p.y+p.h+2],[during.x+during.w*.30,during.y-3]]:[[p.x+p.w*.78,p.y+p.h+2],[p.x+p.w*.78,model.y-12*u],[width-4*u,model.y-12*u],[width-4*u,response.y+response.h+38*u],[during.x+during.w*.30,response.y+response.h+38*u],[during.x+during.w*.30,during.y-3]],'storage');
+    edges.during=edge(edgeLayer,'during',[[model.cx,model.y+model.h+2],[during.x+during.w*.72,during.y-3]],'storage');
+    edges.after=edge(edgeLayer,'after',[[response.cx,response.y+response.h+2],[after.cx,after.y-3]],'storage');
+    const dots={};
+    Object.entries(edges).forEach(([key,value])=>dots[key]=packet(dotLayer,value.kind));
+    scene={nodes,edges,dots};
+    updateScene();
+  }
+  function savedProgress(value) {
+    const candidate=Number(value?.privateContent?.progress??value?.progress);
+    return Number.isFinite(candidate)?Math.max(0,Math.min(1,candidate)):0;
+  }
+  function persist() {
+    const modelContent={stage:phase(progress),responseReturned:progress>=.90};
+    try {window.openai?.setWidgetState?.({modelContent,privateContent:{progress}})?.catch?.(()=>{});} catch (_) {}
+  }
+  function stop() {running=false;cancelAnimationFrame(raf);updateScene();}
+  function tick(now) {
+    if(!running)return;
+    progress=Math.min(1,(now-startedAt)/duration);
+    if(progress>=1){running=false;updateScene();persist();return;}
+    updateScene();raf=requestAnimationFrame(tick);
+  }
+  playButton.addEventListener('click',()=>{
+    if(running){stop();persist();return;}
+    if(reducedMotion.matches){progress=1;updateScene();persist();return;}
+    if(progress>=1)progress=0;
+    running=true;startedAt=performance.now()-progress*duration;updateScene();raf=requestAnimationFrame(tick);
+  });
+  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches&&running){stop();persist();}updateScene();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();persist();}});
+  window.addEventListener('openai:set_globals',event=>{
+    if(event.detail?.globals&&Object.prototype.hasOwnProperty.call(event.detail.globals,'widgetState')){
+      stop();progress=savedProgress(event.detail.globals.widgetState);lastPhase='';updateScene();
+    }
+  });
+  progress=savedProgress(window.openai?.widgetState);
+  new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastWidth)>.5)draw();}).observe(root);
+  draw();
+})();
+</script>
+
+</figure>
+<p>The application<sup id="fnref:app"><a class="footnote-ref" href="#fn:app">1</a></sup> combines the user’s request and supplied data with selected context, then sends the prepared input to the model host for inference<sup id="fnref:inference"><a class="footnote-ref" href="#fn:inference">2</a></sup>. The generated response passes back through the application to the user or calling system. Along the way, data may already exist before the request, be held or saved during processing, and remain after the response — in the same or different systems.</p>
+<h3 id="data-preparation-and-context-assembly">Data preparation and context assembly</h3>
+<p>The journey starts when you send a message, upload a file or ask an application to perform a task. In an automated process, another system may start the same journey with an API call.</p>
+<p>The application gathers the information available for the request: your latest question, attached files, conversation history and saved preferences. It can also add its pre-configured instructions for the assistant. Data preparation makes this information usable, for example by extracting text from an uploaded PDF. </p>
+<p>For a business application, preparation might also involve retrieving internal policies or results from another system. The application should enforce the user's permissions when retrieving information.</p>
+<p>Context assembly selects and combines what belongs in this particular model request; not everything available needs to be included.</p>
+<p>Let's make this concrete with an imaginary person, Maya. She lives in Somerset and is planning to buy her first home. She uses an AI assistant for research, drafting emails and reviewing documents. After some earlier back and forth, she returns to the chat and uploads a new mortgage offer she has received.</p>
+<p>The example below shows what Maya submits now and what the application may add. Her earlier conversation, preferences, personal information and the application instructions may already be available <strong>before she sends this request</strong>.</p>
+<figure aria-labelledby="context-title" id="context-explorer">
+<figcaption><strong class="figure-title" id="context-title">What Maya submits. What the model receives.</strong><span class="caption">Switch additional context on or off to see exactly what enters the model's input. These controls illustrate context assembly; a real chatbot may offer different controls.</span></figcaption>
+<div class="context-grid">
+<div><div class="visible-input"><div class="small-label">Maya submits now</div><p>Her latest question</p><span class="attachment">mortgage-offer.pdf</span></div>
+<fieldset class="context-controls" hidden="" id="context-controls"><legend>The application may add</legend>
+<label class="check"><input checked="" data-context="history" type="checkbox"/> Earlier conversation</label>
+<label class="check"><input checked="" data-context="preferences" type="checkbox"/> Saved preferences</label>
+<label class="check"><input checked="" data-context="profile" type="checkbox"/> Saved information about Maya</label>
+<label class="check"><input checked="" data-context="instructions" type="checkbox"/> Application instructions</label>
+</fieldset></div>
+<div aria-atomic="false" aria-live="polite"><h4 style="margin:0 0 12px">What the model receives</h4><div class="count" id="context-count">2 user inputs + 4 added context layers</div>
+<div class="request-layer user" data-label="Maya's latest question" id="layer-question"><strong>Maya's latest question</strong><span>“Explain this offer and flag the terms I should check carefully.”</span></div>
+<div class="request-layer user" data-label="Maya's uploaded mortgage offer" id="layer-document"><strong>Maya's uploaded mortgage offer</strong><span>A short excerpt from <code>mortgage-offer.pdf</code>: “Loan amount: £220,000 over 25 years. The interest rate is fixed at 4.5% for the first two years, then changes to the lender's standard variable rate. A £999 product fee is payable on completion. Early repayment charges are 2% of the amount repaid in year one and 1% in year two.” Only part of the offer is shown here to keep the example readable.</span></div>
+<div class="request-layer" data-label="Earlier conversation" id="layer-history"><strong>Earlier conversation</strong><span>Maya: “Find reviews of Willowbrook Bank from people who applied for a mortgage.”<br/><br/>Assistant: “Reviews are mixed. Positive feedback mentions helpful mortgage advisers and clear explanations. Recurring complaints concern slow application updates, repeated requests for documents and difficulty reaching the mortgage team.”</span></div>
+<div class="request-layer" data-label="Saved preferences" id="layer-preferences"><strong>Saved preferences</strong><span>“Keep responses short and concise. Use bullet points and plain English. Ground answers in the supplied information and say when something is missing.”</span></div>
+<div class="request-layer" data-label="Saved information about Maya" id="layer-profile"><strong>Saved information about Maya</strong><span>“Maya is 34 and has two dependants.” Information she shared earlier.</span></div>
+<div class="request-layer" data-label="Application instructions" id="layer-instructions"><strong>Application instructions</strong><span>“You are a general-purpose AI assistant. Help the user with their request. Be accurate, acknowledge uncertainty and do not invent facts or sources. Ask for clarification when needed. Follow the application's safety rules and instructions for using available tools.”</span></div>
+</div></div>
+<p class="note" style="font-size:.8rem"><em>The bank, review summary, document excerpt and other example details are fictional. The application instructions are illustrative. Previously shared information must be available to the application and selected for this request to become part of the model's context.</em></p>
+</figure>
+<p><strong>The model may receive more information than Maya sees in the chat box, so more data may start the journey than she expects.</strong></p>
+<p>And that journey may cross borders: Maya is using a personal chatbot from her laptop in Somerset, but her data does not necessarily stay in the UK. Her original PDF may remain on her laptop while the chatbot provider saves an uploaded copy, chat history, preferences and personal details in its own or a hosting partner's data stores. For example, <a href="https://openai.com/policies/eu-privacy-policy/#10-data-transfers">OpenAI's privacy policy for UK and European users</a> says personal data is processed and stored in the US and other countries where its partners and service providers operate. For Claude's personal plans, <a href="https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users">Anthropic also explains</a> that data may be processed in countries where it or its partners operate, including transfers outside the UK and EEA. Inference happens on the servers hosting the model, which may be separate from the systems storing her files and chat history. <strong>Maya's location, her data's storage location and the inference location can therefore all differ.</strong></p>
+<h3 id="building-and-sending-the-model-request">Building and sending the model request</h3>
+<p>Once the application has selected the context, it packages the information in the format expected by the model service: the system receiving the API call and providing access to the model. The structured data sent in that call is called the request payload. </p>
+<p>For Maya, the payload may contain her question, selected conversation history, saved preferences, personal details and application instructions. It can also include her mortgage offer directly or as extracted content. </p>
+<p>After the application sends the API call, the model service may still need to prepare the model's input. For example, if the API supports stored conversations, the request may reference a conversation whose earlier messages the model service retrieves.</p>
+<p>The distinction is between what travels in this API call and what is ultimately supplied to the model. Some information travels directly in the payload; other information may already be stored by the model service and retrieved using references in the request. </p>
+<p>Now, the prepared input is ready for inference.</p>
+<h3 id="llm-inference-where-the-model-runs">LLM inference: where the model runs</h3>
+<p>Once the input is ready, the model processes it and generates a response. This happens on the hardware hosting the model, with working data held in RAM and, where used, GPU or other accelerator memory.</p>
+<p>Running a model needs capacity: memory for the model itself, space for the input and working data, and processing power to generate the answer. Large models commonly use GPUs or other accelerators; smaller models can run on a laptop. Longer inputs and more simultaneous requests increase the resources required.</p>
+<p>In general, there are several options:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hosting arrangement</th>
+<th>Where inference happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote model hosted by a provider</td>
+<td>Infrastructure operated by a service provider</td>
+</tr>
+<tr>
+<td>Self-hosted model</td>
+<td>Servers managed by the organisation or its chosen operator, in a data centre or cloud account</td>
+</tr>
+<tr>
+<td>Model on a device</td>
+<td>A laptop, phone or other local hardware capable of running it</td>
+</tr>
+</tbody>
+</table></div>
+<p>A self-hosted model can also run remotely; the distinction here is who operates it.</p>
+<p><em>I'll explore hosting arrangements and their capacity requirements in the next article, where we'll build a RAG application using a model on a device and a remote model.</em></p>
+<p>For Maya, the remote model processes the prepared input and generates an explanation of her mortgage offer. But before she sees it, the model service or chatbot application may format the generated response.</p>
+<h3 id="post-processing-and-returning-the-response">Post-processing and returning the response</h3>
+<p>This processing may include formatting the explanation or adding links to relevant clauses in her mortgage offer.</p>
+<p>Some processing involves <strong>guardrails</strong>: safeguards intended to keep the system's behaviour within defined rules for quality, format, safety, security or business behaviour.</p>
+<p>Maya can set her own boundaries through instructions, such as “Do not repeat my full address or account details in your answers.” This instruction guides the model’s response but does not guarantee that sensitive details will be removed.
+The application can enforce checks in its software, while the model provider can apply its own checks and supply safety instructions; the model's safety training also influences how it responds.</p>
+<p>Guardrails can apply to both the incoming request and the outgoing response.</p>
+<p>Request guardrails check incoming requests and may block them before the model processes them. For example, an access check at the application level may reject a request from an unauthorised user. During inference, a model can refuse a request asking for instructions to make a bomb because of its safety instructions.</p>
+<p>Response guardrails check generated content before it reaches the user or a downstream step in the automated process. They may mask sensitive information, block harmful content or replace an unsuitable answer with a predefined message. </p>
+<p>Instructions Maya adds may be saved in the chat or preferences, while application or provider rules may be stored in code, configuration files or databases.
+If a separate guardrails service performs a check, it receives the content needed for that check, adding another step to the data journey.</p>
+<p>But let’s get back to Maya. She receives an explanation of her mortgage offer, is happy with the answer and closes the chat. What happens to her data when she closes it?</p>
+<h2 id="the-data-journey-how-much-can-we-control">The data journey: how much can we control?</h2>
+<p>Closing the chat ends Maya's visible interaction with the assistant. As we have seen, it does not necessarily end the life of the information she shared or the data extracted or created along the way.</p>
+<h3 id="what-remains-and-where">What remains, and where?</h3>
+<p>Let's briefly recap where Maya's information may be stored.</p>
+<p>Her uploaded mortgage offer may remain in file storage used by the chatbot provider, while her conversation and the explanation she received may be kept in its conversation databases.
+Her age, number of dependants and response preferences may be saved separately as memory or account settings in the provider's databases.
+The app may also save some information locally on her device.
+If the app extracts text from her PDF or creates a search index, that data may be held in the provider's document-processing or search systems.</p>
+<p>Data Maya cannot see in the chat interface, such as logs, may be kept in monitoring and security systems; inference caches may be held in memory or other storage on the infrastructure running the model. These can share infrastructure with the systems holding her files and chats, or use different servers, services and regions. </p>
+<p><strong>So, there is no single “AI storage” location where Maya can go and see all the data held.</strong> The information may be spread across several systems, on her device and on remote servers, including cloud services running in physical data centres that may be in different countries.</p>
+<h3 id="how-long-is-the-data-kept-lets-talk-about-retention">How long is the data kept? Let’s talk about retention.</h3>
+<p>Retention means how long a particular record is kept. Who controls that depends on where the record lives.</p>
+<ul>
+<li><strong>On Maya's personal laptop:</strong> she can decide when to delete the original PDF or an explanation she downloaded. Copies in the recycle bin, device backups or cloud-synced folders may need separate attention.</li>
+<li><strong>In the chatbot provider's systems:</strong> the provider sets the available retention and deletion rules. Maya can use the controls offered for chats, uploaded files and saved memory, but she does not directly manage the underlying databases or schedules.</li>
+<li><strong>In a company-managed application:</strong> the company sets retention requirements through its policies, and authorised administrators configure the controls the product supports. </li>
+<li><strong>In model-hosting, guardrail, monitoring or connected services:</strong> each operator manages any retained content, caches, logs and backups under its policies or agreements with the app operator. These records may have different retention periods from the chat itself.</li>
+</ul>
+<p>For example, <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt">ChatGPT's retention documentation</a> says regular and archived chats remain saved until deleted or removed under an applicable workspace policy. Deleting a chat schedules its removal from OpenAI's systems within 30 days, subject to stated exceptions; separately saved files may need separate deletion. <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Saved memory has its own controls</a>, so deleting Maya's conversation does not necessarily remove a remembered detail about her.</p>
+<p>Images, audio and video can also have feature-specific retention rules. For example, <a href="https://help.openai.com/en/articles/20001274-chatgpt-voice">ChatGPT's Voice documentation</a> also specifies retention periods for audio and video clips, with exceptions for security, safety and legal requirements. Safety review can create another exception: <a href="https://developers.openai.com/api/docs/guides/your-data#image-and-file-inputs">OpenAI's API documentation</a> says images flagged as potentially containing child sexual abuse material are retained for manual review, even when Zero Data Retention is enabled.</p>
+<p><strong>The retention policy for each system defines how long its records are kept, how deletion works and any exceptions for safety, security or legal requirements. But while the data remains in these systems, who can access it, and why?</strong></p>
+<h3 id="who-can-access-the-data-and-for-what">Who can access the data, and for what?</h3>
+<p>Maya can see her messages, the answers she receives and any files still available through her account. Depending on the app, she can also review preferences and saved memories. She usually cannot inspect the complete input assembled for every model call, the provider's internal instructions, logs, caches or backups.</p>
+<p>She can share what she can access, for example by sending someone an explanation or document, or using a shared-chat link where supported.</p>
+<p><strong>Who else may read or review the data?</strong></p>
+<p>Depending on the product, permissions and circumstances, people with access may include:</p>
+<ul>
+<li>Enterprise staff: authorised administrators, technical support, security and compliance teams. For example, a compliance officer at a UK company may review logs from its internal HR chatbot during an investigation, where their role permits it.</li>
+<li>Application and model-provider staff: authorised support engineers and safety reviewers. For example, an OpenAI support engineer handling a ChatGPT support case may review relevant diagnostic logs to investigate a failed document upload, where authorised.</li>
+<li>Staff at other service providers: authorised people supporting hosting, monitoring, guardrails or connected tools. For example, a Microsoft support engineer may review a file explicitly shared in a support case to investigate a text-extraction failure.</li>
+<li>Authorities: where disclosure is required by law. For example, a US provider may be required to supply specified account records in response to a valid US court order.</li>
+</ul>
+<p><em>These are illustrative scenarios; actual access depends on the service, permissions and applicable rules.</em></p>
+<p><strong>What can systems use the data for?</strong></p>
+<p><strong>Direct use: completing the requested task</strong></p>
+<p>Systems process the data to answer a question, analyse a document or carry out an action. This includes retrieving relevant context and applying preferences to tailor the response.</p>
+<p><strong>Use beyond the requested task</strong></p>
+<p>Data may also be used for safety checks, security monitoring, troubleshooting, service evaluation or model training, subject to the applicable terms, agreements and settings.</p>
+<p>Both types of use can involve automated processing and, where authorised, human access. For example, an employee may review an AI-generated business report, or a support engineer may investigate an error.
+Permission to access data for one purpose does not automatically authorise using it for another.</p>
+<p>Control over your data starts with knowing who or what can use it, for which purposes, and under which rules. Let’s look at how that access and use can be managed.</p>
+<h3 id="what-can-you-control">What can you control?</h3>
+<p>For personal use, control starts with what you share, which service you choose and the settings you use. An enterprise also needs to decide how its AI applications are built and operated, who can access the data and how it may be used.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Personal use</th>
+<th>Enterprise use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What is sent</strong></td>
+<td>Share only what the task needs. For Maya, an extract of the relevant clause may be enough; remove unnecessary personal details before uploading it.</td>
+<td>Limit retrieved records and model inputs. Keep unnecessary content out of prompts and logs.</td>
+</tr>
+<tr>
+<td><strong>Context and access</strong></td>
+<td>Review saved memories, preferences, connected apps and shared links. Remove information or connections you no longer need.</td>
+<td>Enforce user and administrator permissions in the application, data sources and connected tools. Control support access and sharing.</td>
+</tr>
+<tr>
+<td><strong>Permitted uses</strong></td>
+<td>Check whether your chats, uploaded files and submitted feedback can be used to train models. Before using a temporary or private chat, check what is saved, for how long, and whether it can be used for training.</td>
+<td>Agree how the model provider and other service providers may use the data, including for model training, evaluation and safety review. Configure the application and services to enforce those agreements.</td>
+</tr>
+<tr>
+<td><strong>Retention and deletion</strong></td>
+<td>Manage chats, files and saved memory separately. Check what deletion removes and when.</td>
+<td>Set retention for uploads, extracted data, context, outputs, caches, logs and backups. Confirm the scope and exceptions of any Zero Data Retention arrangement.</td>
+</tr>
+<tr>
+<td><strong>Locations</strong></td>
+<td>Check where the provider may store and process data. If a location restriction you need is unavailable, choose a suitable service or avoid sharing that information.</td>
+<td>Define allowed storage and processing regions, including fallback routes and support access. Verify that the deployed app follows those restrictions.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Maya can make informed choices about what she shares and which service she trusts. An enterprise needs to turn those choices into agreed requirements, technical controls and evidence that they work. In both cases, staying in control starts with understanding the data journey, knowing which parts you can change and which depend on someone else.</strong></p>
+<div class="footnote">
+<hr/>
+<ol>
+<li id="fn:app">
+<p>Here, an application, or app, means the software through which you use AI. This could be a chatbot such as ChatGPT or Claude, a business application, or a custom service called through an API. <a class="footnote-backref" href="#fnref:app" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:inference">
+<p>If the term is unfamiliar, <a href="https://hsph.harvard.edu/advanced-learning-academy/news/ai-inference/">Harvard’s AI Glossary</a> defines inference as <em>“the process of using a trained AI model to produce a result from new information.”</em> For an LLM, this means processing the supplied context and generating a response. <a class="footnote-backref" href="#fnref:inference" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+</article>
+<footer><p>This is an independent personal project reflecting my own views, experiments and experience.</p><p><a href="https://ai-tetiana.github.io/ai-explained/">AI Explained</a> · <a href="https://www.linkedin.com/in/tetiana-ierokhina-02753142/">Tetiana on LinkedIn</a></p></footer>
+</main><script>(() => {
+  'use strict';
+  const inputs = [...document.querySelectorAll('#context-explorer [data-context]')];
+  function updateContext() {
+    inputs.forEach(input => {
+      document.getElementById('layer-' + input.dataset.context).hidden = !input.checked;
+    });
+    const count = inputs.filter(input => input.checked).length;
+    document.getElementById('context-count').textContent = '2 user inputs + ' + count + ' added context ' + (count === 1 ? 'layer' : 'layers');
+  }
+  inputs.forEach(input => input.addEventListener('change', updateContext));
+  updateContext();
+  document.getElementById('context-controls').hidden = false;
+
+
+})();
+</script></body></html>
