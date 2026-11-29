@@ -6,7 +6,7 @@
 
 ## Intro
 
-In [Part 1](https://i-am-tet.github.io/ai-explained/part-1-what-llm-knows.html), we looked at what an LLM knows. Here, let's look at what happens when we give it our own information.
+If an LLM does not know something about us, what happens when we give it that information? We will look at how user data can be processed, stored and used by AI services, and explore concepts such as data retention, training on user data and Zero Data Retention (ZDR).
 
 You might open ChatGPT to find the best recipe for lasagne. Or ask Google Gemini to help you plan a holiday. Perhaps you use Anthropic's Claude to explain a mortgage offer.
 
