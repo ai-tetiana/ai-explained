@@ -6,7 +6,7 @@
 
 ## Intro
 
-In [Part 1](https://ai-tetiana.github.io/ai-explained/part-1-what-llm-knows.html), we looked at what an LLM knows. Here, let's look at what happens when we give it our own information.
+In [Part 1](https://i-am-tet.github.io/ai-explained/part-1-what-llm-knows.html), we looked at what an LLM knows. Here, let's look at what happens when we give it our own information.
 
 You might open ChatGPT to find the best recipe for lasagne. Or ask Google Gemini to help you plan a holiday. Perhaps you use Anthropic's Claude to explain a mortgage offer.
 
